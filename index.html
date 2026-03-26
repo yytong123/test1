@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湯圓圓 | 自我介紹與生活誌</title>
+<style>
+  :root {
+    --spicy-red: #b22222;    /* 煳辣紅 */
+    --tea-purple: #6a4c93;  /* 紫茶紫 */
+    --paper-bg: #fdfaf7;
+    --text-color: #333;
+  }
+
+  body {
+    font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .main-container {
+    max-width: 900px;
+    width: 100%;
+    background: white;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 上方：基本資料與影片 */
+  .header-section {
+    display: flex;
+    padding: 40px;
+    background: #111;
+    color: white;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .video-container {
+    width: 300px;
+    height: 300px;
+    overflow: hidden;
+    border-radius: 24px;
+    flex-shrink: 0;
+    background: #000;
+  }
+
+  .video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .profile-info {
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .profile-info h1 {
+    font-size: 2.8rem;
+    margin: 0 0 15px 0;
+    letter-spacing: 2px;
+  }
+
+  .profile-info p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    line-height: 1.8;
+    border-left: 3px solid var(--spicy-red);
+    padding-left: 15px;
+  }
+
+  /* 中間：導覽頁籤 */
+  .tabs {
+    display: flex;
+    background: #f8f8f8;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 22px;
+    border: none;
+    background: none;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #888;
+  }
+
+  .tab-btn.active[data-target="intro"] { color: var(--spicy-red); border-bottom: 4px solid var(--spicy-red); background: white; }
+  .tab-btn.active[data-target="tea"] { color: var(--tea-purple); border-bottom: 4px solid var(--tea-purple); background: white; }
+
+  /* 下方：文章內容 */
+  .content-section {
+    padding: 50px 70px;
+    background: var(--paper-bg);
+    min-height: 500px;
+  }
+
+  .tab-content {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .article-title {
+    font-size: 1.75rem;
+    margin-bottom: 30px;
+    font-weight: 800;
+  }
+
+  .intro-title { color: var(--spicy-red); }
+  .tea-title { color: var(--tea-purple); }
+
+  .content-section p {
+    line-height: 2;
+    margin-bottom: 25px;
+    color: var(--text-color);
+    text-align: justify;
+    font-size: 1.05rem;
+  }
+
+  /* 強調樣式 */
+  .highlight-red { color: var(--spicy-red); font-weight: bold; }
+  .highlight-purple { color: var(--tea-purple); font-weight: bold; }
+
+  /* 響應式 */
+  @media (max-width: 850px) {
+    .header-section { padding: 30px; justify-content: center; text-align: center; }
+    .content-section { padding: 35px; }
+    .video-container { width: 280px; height: 280px; }
+    .profile-info h1 { font-size: 2.2rem; }
+    .profile-info p { border-left: none; padding-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="main-container">
+  <div class="header-section">
+    <div class="video-container">
+      <video autoplay loop muted playsinline src="video.mp4"></video>
+    </div>
+    <div class="profile-info">
+      <h1>湯圓圓</h1>
+      <p>身為你們的中文老師，我平生有兩大執著：<br>
+      一是對文字結構的推敲，<br>
+      二是對那碗「煳辣湯頭」的渴求。</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-target="intro">🌶️ 挑戰辣度 (自我介紹)</button>
+    <button class="tab-btn" data-target="tea">🍵 紫茶拌飯 (生活誌)</button>
+  </div>
+
+  <div class="content-section">
+    
+    <div id="intro" class="tab-content active">
+      <h3 class="article-title intro-title">中文不難，只要你敢於「正面對決」</h3>
+      <p>有人說，中文是一場跨越千年的馬拉松，但在我看來，它更像是一碗滾燙的<span class="highlight-red">「三哥米線」</span>。</p>
+      
+      <p>我常坐在窗邊，一手握筆，一手執筷，看著湯頭上的紅油起伏，思考著一段話的氣韻該如何如麻辣般層層遞進，又如酸辣般回味無窮。文字與米線，本質上都是一種對生活的精煉，需要溫火慢熬，方能入味。在課堂上，我推崇「大辣」的精神。寫作不應是平淡的白開水，而應該是敢於挑戰感官的刺激。</p>
+      
+      <p>我熱愛寫作，因為那是將破碎的思緒重組成辛辣篇章的過程。我最常去三哥，點一份<span class="highlight-red">「特辣」</span>配上腐皮與雞肉，那種被辣度逼出的汗水與眼淚，與靈感乾涸時苦思冥想的艱辛如出一轍。若你能在紙上大膽用詞、直抒胸臆，就像在吃米線時毫不猶豫地吞下一顆野山椒，那種衝破舒適圈的痛快，正是文學最迷人的地方。</p>
+      
+      <p>因此，我對你們最大的期許，不只是掌握修辭技巧，而是學會<span class="highlight-red">「挑戰辣度」</span>。這個「辣」，是面對艱澀古文時的耐心，是拆解複雜語法時的決心。我希望我的學生，每個人都能練就一副「辣性體質」——面對難題不退縮，面對創作不怯場。</p>
+      
+      <p>如果你覺得範文太過苦澀，不妨想像它是一碗重慶酸辣粉，酸的是文人的風骨，辣的是時代的風雲。我會陪著你們，從「清湯」的筆觸起步，一步步晉升到「特辣」的文學大師。文字的滋味，冷暖自知；辣度的快感，試過才懂。</p>
+      
+      <p>我這位喜歡寫作的中文老師，或許沒辦法給你一個平庸而安穩的課堂，但我保證能給你一場豐富且辛辣的思維饗宴。未來的日子裡，讓我們在課堂上切磋文筆，課後或許還能在三哥的店門口偶遇。願我們都能在文字的煳辣湯頭中，寫出屬於自己的、熱氣騰騰的人生。</p>
+    </div>
+
+    <div id="tea" class="tab-content">
+      <h3 class="article-title tea-title">〈紫茶拌飯〉：尋找幸福的開關</h3>
+      <p>最近與學生分享林清玄先生的《幸福的開關》，文中描寫他童年時對汽水那種近乎朝聖般的嚮往，我不禁會心一笑。那段文字像是一把鑰匙，開啟了我記憶中塵封已久的抽屜，讓我想起小學時，那段關於<span class="highlight-purple">「紫茶拌飯」</span>的隱秘經歷。</p>
+      
+      <p>在那個年紀，熱騰騰的白飯在大人眼中是紮實的飽足，在我眼裡卻是無味的負擔。我的「救贖」來自學校的小賣部。那裡賣的一小包紫茶，那是一片片幾近透明的薄翼，看似脆弱，裡頭卻鎖住了足以喚醒整個口腔的獨特香氣。</p>
+      
+      <p>我會趁母親轉身忙碌的空隙，輕手輕腳地溜進廚房，舀起一碗白飯，迅速躲到客廳的角落。我把紫茶撕成細碎的小塊，拌進那碗原本索然無味的白飯裡。紫茶遇熱微微捲曲，釋放出一種微弱卻濃郁的香氣。每一粒米都沾染上那抹鹹香，那種幸福，不是因為紫茶多麼名貴，而是因為在那一刻，這碗飯不再是母親的意志，而是我自己的選擇。</p>
+      
+      <p>這或許就是林清玄先生筆下的「幸福開關」。只要那種偷偷摸摸的感覺還在，那個躲在廚房角落的小女孩，就從未離開過。那一抹獨特的滋味，便是我在平庸生活中，最隱秘也最燦爛的<span class="highlight-purple">幸福開關</span>。</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // 頁籤切換邏輯
+  const tabs = document.querySelectorAll('.tab-btn');
+  const contents = document.querySelectorAll('.tab-content');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.getAttribute('data-target');
+
+      // 移除所有 active 狀態
+      tabs.forEach(t => t.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+
+      // 加入當前 active 狀態
+      tab.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
